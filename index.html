@@ -3,432 +3,448 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Conscientização: Trânsito, Celular e Impacto Corporativo</title>
+    <title>EPS - Treinamento de Primeiros Socorros para Empresas</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
     <style>
+        /* Reset e Variáveis */
         :root {
-            --primary-dark: #0f172a;
-            --primary-light: #1e293b;
-            --accent-red: #ef4444;
-            --accent-orange: #f97316;
-            --accent-blue: #3b82f6;
-            --accent-green: #10b981;
-            --text-light: #f8fafc;
-            --text-muted: #94a3b8;
-            --bg-body: #f1f5f9;
-            --card-bg: #ffffff;
+            --bg-dark: #0a0a0a;
+            --bg-light: #f4f4f5;
+            --primary-color: #e11d48; /* Vermelho vibrante de emergência/alerta */
+            --text-light: #ffffff;
+            --text-dark: #171717;
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
-            background-color: var(--bg-body);
-            color: var(--primary-dark);
+            background-color: var(--bg-light);
+            color: var(--text-dark);
             line-height: 1.6;
         }
 
-        /* Header / Hero */
-        header {
-            background: linear-gradient(135deg, var(--primary-dark) 0%, #1e3a8a 100%);
-            color: var(--text-light);
-            padding: 80px 20px;
-            text-align: center;
-            border-bottom: 5px solid var(--accent-orange);
-        }
-
-        header h1 {
-            font-size: 2.8rem;
-            margin-bottom: 20px;
-            max-width: 900px;
-            margin-left: auto;
-            margin-right: auto;
-            letter-spacing: -0.5px;
-        }
-
-        header p {
-            font-size: 1.2rem;
-            color: var(--text-muted);
-            max-width: 700px;
-            margin: 0 auto;
-        }
-
-        /* Container Principal */
-        .container {
-            max-width: 1100px;
-            margin: -40px auto 40px auto;
-            padding: 0 20px;
-            position: relative;
-            z-index: 10;
-        }
-
-        /* Grid de Pontos */
-        .points-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 30px;
-            margin-bottom: 40px;
-        }
-
-        /* Estilo dos Cards */
-        .card {
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            border-left: 6px solid var(--primary-dark);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
-        }
-
-        .card.point-1 { border-left-color: var(--accent-red); }
-        .card.point-2 { border-left-color: var(--accent-orange); }
-        .card.point-3 { border-left-color: var(--accent-blue); }
-
-        .card-header {
-            padding: 25px 30px 10px 30px;
-        }
-
-        .tag {
+        /* Botões */
+        .cta-button {
             display: inline-block;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            margin-bottom: 15px;
-        }
-
-        .point-1 .tag { background: #fee2e2; color: var(--accent-red); }
-        .point-2 .tag { background: #ffedd5; color: var(--accent-orange); }
-        .point-3 .tag { background: #dbeafe; color: var(--accent-blue); }
-
-        .card h2 {
-            font-size: 1.8rem;
-            color: var(--primary-dark);
-            margin-bottom: 10px;
-        }
-
-        .card-subtitle {
-            font-weight: 600;
-            color: var(--text-muted);
-            font-size: 1.1rem;
-            margin-bottom: 20px;
-            border-bottom: 1px solid #e2e8f0;
-            padding-bottom: 15px;
-        }
-
-        .card-body {
-            padding: 0 30px 30px 30px;
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
-        }
-
-        @media(min-width: 768px) {
-            .card-body {
-                grid-template-columns: 3fr 2fr;
-                align-items: center;
-            }
-        }
-
-        .concept-text {
-            font-size: 1.1rem;
-            color: #334155;
-        }
-
-        .highlight-box {
-            background: var(--primary-dark);
+            background-color: var(--primary-color);
             color: var(--text-light);
-            padding: 25px;
-            border-radius: 8px;
-            font-size: 1.05rem;
-            position: relative;
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            text-decoration: none;
+            text-transform: uppercase;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            box-shadow: 0 4px 15px rgba(225, 29, 72, 0.4);
         }
 
-        .highlight-box::before {
-            content: "💡";
-            font-size: 1.5rem;
-            position: absolute;
-            top: -15px;
-            left: -15px;
-            background: #ffffff;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
+        .cta-button:hover {
+            background-color: #be123c;
+            transform: translateY(-3px);
+        }
+
+        /* Estrutura de Seções */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+
+        /* Navbar */
+        header {
+            background-color: var(--bg-dark);
+            padding: 20px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--text-light);
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            min-height: 100vh;
             display: flex;
             align-items: center;
+            text-align: center;
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, rgba(225,29,72,0.15) 0%, rgba(10,10,10,1) 70%);
+            z-index: 1;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 span {
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 40px;
+            color: #a3a3a3;
+        }
+
+        /* Problema (Agência) */
+        .problem {
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+
+        .problem h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+            color: var(--text-dark);
+        }
+
+        .problem p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            color: #525252;
+        }
+
+        .emergency-list {
+            display: flex;
             justify-content: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-
-        .highlight-box strong {
-            color: var(--accent-orange);
-            font-size: 1.15rem;
-            display: block;
-            margin-bottom: 10px;
-        }
-
-        /* Nova Seção: Campanhas de Prevenção */
-        .campaigns-section {
-            background: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-            padding: 40px 30px;
-            border-top: 6px solid var(--accent-green);
+            flex-wrap: wrap;
+            gap: 15px;
             margin-bottom: 40px;
         }
 
-        .campaigns-section h2 {
-            font-size: 2rem;
-            color: var(--primary-dark);
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        .emergency-item {
+            background-color: #fff;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: var(--primary-color);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border: 1px solid #e5e5e5;
         }
 
-        .campaigns-section .section-subtitle {
-            color: var(--text-muted);
-            font-size: 1.1rem;
-            margin-bottom: 30px;
-            border-bottom: 1px solid #e2e8f0;
-            padding-bottom: 15px;
+        /* Vídeo Falso */
+        .video-section {
+            background-color: var(--bg-dark);
+            text-align: center;
         }
 
-        .campaigns-list {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 20px;
-        }
-
-        @media(min-width: 768px) {
-            .campaigns-list {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-
-        .campaign-item {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 20px;
-            display: flex;
-            gap: 15px;
-            align-items: flex-start;
-            transition: background 0.2s ease;
-        }
-
-        .campaign-item:hover {
-            background: #f1f5f9;
-            border-color: var(--accent-green);
-        }
-
-        .campaign-number {
-            background: var(--accent-green);
-            color: white;
-            font-weight: bold;
-            border-radius: 50%;
-            width: 32px;
-            height: 32px;
+        .video-placeholder {
+            background-color: #171717;
+            width: 100%;
+            max-width: 800px;
+            height: 450px;
+            margin: 0 auto;
+            border-radius: 12px;
             display: flex;
             align-items: center;
             justify-content: center;
-            flex-shrink: 0;
-            font-size: 0.95rem;
+            border: 2px solid #262626;
+            cursor: pointer;
+            transition: border-color 0.3s;
         }
 
-        .campaign-content h4 {
-            font-size: 1.1rem;
-            color: var(--primary-dark);
-            margin-bottom: 5px;
+        .video-placeholder:hover {
+            border-color: var(--primary-color);
         }
 
-        .campaign-content p {
-            font-size: 0.95rem;
-            color: #475569;
+        .play-button {
+            width: 80px;
+            height: 80px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(225, 29, 72, 0.5);
         }
 
-        footer {
-            background: var(--primary-dark);
-            color: var(--text-muted);
+        .play-button::after {
+            content: '';
+            border-style: solid;
+            border-width: 15px 0 15px 25px;
+            border-color: transparent transparent transparent #fff;
+            margin-left: 10px;
+        }
+
+        /* Solução */
+        .solution {
+            background-color: #fff;
+        }
+
+        .solution h2 {
+            font-size: 2.5rem;
             text-align: center;
-            padding: 30px 20px;
-            font-size: 0.9rem;
+            margin-bottom: 50px;
         }
 
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--bg-light);
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        /* Cultura/Banner */
+        .culture {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .culture h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        /* Contato */
+        .contact {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .contact p {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #a3a3a3;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #171717;
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid #262626;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 15px;
+            background-color: #262626;
+            border: 1px solid #404040;
+            color: #fff;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .btn-full {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .hero p { font-size: 1.2rem; }
+            .video-placeholder { height: 250px; }
+            .navbar .cta-button { display: none; } /* Esconde o botão do menu no mobile para focar no logo */
+        }
     </style>
 </head>
 <body>
 
     <header>
-        <h1>Atenção Plena: Do Volante ao Ambiente de Trabalho</h1>
-        <p>Um dossiê sobre o impacto da distração no trânsito, a responsabilidade corporativa e os custos humanos e financeiros dos acidentes.</p>
+        <div class="navbar">
+            <div class="logo">EP<span>S</span></div>
+            <a href="#contato" class="cta-button" style="padding: 10px 20px; font-size: 0.9rem;">Agendar Agora</a>
+        </div>
     </header>
 
-    <main class="container">
-        <div class="points-grid">
-            
-            <!-- Ponto 1 -->
-            <article class="card point-1">
-                <div class="card-header">
-                    <span class="tag">Ponto 1</span>
-                    <h2>A Epidemia da Distração</h2>
-                    <div class="card-subtitle">O Celular ao Volante</div>
-                </div>
-                <div class="card-body">
-                    <div class="concept-text">
-                        <p><strong>O Conceito:</strong> O maior risco atual nas vias não é apenas a velocidade, mas a <em>"cegueira por desatenção"</em>. Quando o motorista decide digitar ou ler uma mensagem, o risco de acidente aumenta exponencialmente devido ao deslocamento cognitivo.</p>
-                    </div>
-                    <div class="highlight-box">
-                        <strong>O Argumento de Choque:</strong>
-                        O trânsito parou de matar apenas pela velocidade mecânica. Um condutor a 80km/h que desvia o olhar para o celular por apenas 4 segundos cruza a extensão equivalente a um <strong>campo de futebol inteiro</strong> de olhos vendados.
-                    </div>
-                </div>
-            </article>
-
-            <!-- Ponto 2 -->
-            <article class="card point-2">
-                <div class="card-header">
-                    <span class="tag">Ponto 2</span>
-                    <h2>O Trajeto Invisível</h2>
-                    <div class="card-subtitle">A Empresa e o Colaborador</div>
-                </div>
-                <div class="card-body">
-                    <div class="concept-text">
-                        <p><strong>O Conceito:</strong> A segurança corporativa estende-se para além dos portões da empresa. Pela Lei 8.213/91, o acidente no percurso habitual (casa-trabalho-casa) é legalmente equiparado a um acidente de trabalho típico.</p>
-                    </div>
-                    <div class="highlight-box">
-                        <strong>A Responsabilidade:</strong>
-                        <p style="margin-bottom: 10px;">Na empresa, o uso do celular deve ser regulado (Art. 2º da CLT) para prevenir choques e prensamentos.</p>
-                        <p>Se um acidente ocorre no trajeto, as consequências são duras: a empresa sofre com custos de afastamento e aumento do imposto FAP, enquanto o empregado enfrenta o trauma físico e a severa redução de sua renda.</p>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Ponto 3 -->
-            <article class="card point-3">
-                <div class="card-header">
-                    <span class="tag">Ponto 3</span>
-                    <h2>A Conta da Imprudência</h2>
-                    <div class="card-subtitle">O Impacto Previdenciário</div>
-                </div>
-                <div class="card-body">
-                    <div class="concept-text">
-                        <p><strong>O Conceito:</strong> A frieza dos números estatais demonstra o tamanho da crise. Milhões de reais são drenados todos os anos dos cofres públicos e privados diretamente para benefícios acidentários originados pela falta de atenção.</p>
-                    </div>
-                    <div class="highlight-box">
-                        <strong>O Fechamento (Dados do INSS):</strong>
-                        Os números referentes ao benefício B91 (auxílio por incapacidade acidentária) evidenciam uma verdade matemática corporativa: <em>Os custos suportados com o afastamento superam infinitamente o esforço e o investimento necessários para criar campanhas preventivas sólidas e treinamentos constantes de segurança.</em>
-                    </div>
-                </div>
-            </article>
-
+    <section class="hero">
+        <div class="container">
+            <h1>Não deixe os <span>primeiros socorros</span> serem os últimos.</h1>
+            <p>Transformamos sua equipe criativa em pessoas preparadas para agir quando o prazo mais apertado for uma vida.</p>
+            <a href="#contato" class="cta-button">Agendar Treinamento para Minha Equipe</a>
         </div>
+    </section>
 
-        <!-- SEÇÃO ADICIONADA: 10 TÓPICOS DE CAMPANHAS DE PREVENÇÃO -->
-        <section class="campaigns-section">
-            <h2>📢 Campanhas Estratégicas de Prevenção</h2>
-            <div class="section-subtitle">Iniciativas e diretrizes fundamentais para reduzir a sinistralidade no trânsito e no trajeto</div>
+    <section class="problem">
+        <div class="container">
+            <h2>Sua agência sabe vender ideias.<br>Mas sua equipe sabe salvar uma vida?</h2>
+            <p>Em uma agência, todo mundo está preparado para um briefing de última hora, uma crise de marca ou um prazo impossível. Mas e se, no meio do expediente, alguém...</p>
             
-            <div class="campaigns-list">
-                
-                <div class="campaign-item">
-                    <div class="campaign-number">01</div>
-                    <div class="campaign-content">
-                        <h4>"Celular no Modo Avião, Vida no Modo Direção"</h4>
-                        <p>Estímulo ao uso de aplicativos bloqueadores de notificação e incentivo para configurar rotas no GPS antes de dar a partida no veículo.</p>
-                    </div>
-                </div>
-
-                <div class="campaign-item">
-                    <div class="campaign-number">02</div>
-                    <div class="campaign-content">
-                        <h4>"Quem Espera a Mensagem, Espera Você"</h4>
-                        <p>Foco na conscientização de familiares e gestores para que evitem ligar ou enviar mensagens urgentes para quem está comprovadamente em trânsito.</p>
-                    </div>
-                </div>
-
-                <div class="campaign-item">
-                    <div class="campaign-number">03</div>
-                    <div class="campaign-content">
-                        <h4>"Zero Álcool, Máxima Responsabilidade"</h4>
-                        <p>Reforço sobre os perigos da combinação de bebida e direção, promovendo o uso de transportes alternativos e a cultura do "motorista da vez".</p>
-                    </div>
-                </div>
-
-                <div class="campaign-item">
-                    <div class="campaign-number">04</div>
-                    <div class="campaign-content">
-                        <h4>"Direção Defensiva: Antecipe o Perigo"</h4>
-                        <p>Ciclo de workshops técnicos sobre como manter distância segura, prever comportamentos imprudentes alheios e reagir a condições adversas de pista.</p>
-                    </div>
-                </div>
-
-                <div class="campaign-item">
-                    <div class="campaign-number">05</div>
-                    <div class="campaign-content">
-                        <h4>"Check-up Preventivo: Seu Carro em Dia"</h4>
-                        <p>Campanha de conscientização sobre manutenção básica e regular (pneus, pastilhas de freio, palhetas e sistema de iluminação do veículo).</p>
-                    </div>
-                </div>
-
-                <div class="campaign-item">
-                    <div class="campaign-number">06</div>
-                    <div class="campaign-content">
-                        <h4>"A Rota Segura: Planejamento de Trajeto"</h4>
-                        <p>Orientação para que colaboradores planejem horários e caminhos alternativos, evitando a pressa gerada por atrasos cotidianos.</p>
-                    </div>
-                </div>
-
-                <div class="campaign-item">
-                    <div class="campaign-number">07</div>
-                    <div class="campaign-content">
-                        <h4>"Respeito ao Pedestre: A Vida Tem Preferência"</h4>
-                        <p>Foco na redução de velocidade em perímetros urbanos, aproximação segura de faixas de pedestres e atenção redobrada a ciclistas.</p>
-                    </div>
-                </div>
-
-                <div class="campaign-item">
-                    <div class="campaign-number">08</div>
-                    <div class="campaign-content">
-                        <h4>"Fadiga Mata: Não Dirija Cansado"</h4>
-                        <p>Alertas sobre os riscos de guiar sob sono profundo ou cansaço extremo, incentivando pausas em trajetos longos e descanso adequado antes de viajar.</p>
-                    </div>
-                </div>
-
-                <div class="campaign-item">
-                    <div class="campaign-number">09</div>
-                    <div class="campaign-content">
-                        <h4>"Sinalize Sempre: O Uso Correto da Seta"</h4>
-                        <p>Combate ao hábito de mudar de faixa ou realizar conversões sem o uso antecipado das luzes indicadoras de direção.</p>
-                    </div>
-                </div>
-
-                <div class="campaign-item">
-                    <div class="campaign-number">10</div>
-                    <div class="campaign-content">
-                        <h4>"Cinto de Segurança: Atrás Também Salva"</h4>
-                        <p>Relevância do uso contínuo dos dispositivos de retenção por todos os ocupantes do veículo, desmistificando a falsa segurança no banco traseiro.</p>
-                    </div>
-                </div>
-
+            <div class="emergency-list">
+                <div class="emergency-item">Engasgar no café?</div>
+                <div class="emergency-item">Desmaiar na reunião?</div>
+                <div class="emergency-item">Sofrer uma queda?</div>
+                <div class="emergency-item">Entrar em parada cardíaca?</div>
             </div>
-        </section>
-    </main>
 
-    <footer>
-        <p>&copy; 2026 Portal de Conscientização. Desenvolvido para educação e segurança corporativa.</p>
-    </footer>
+            <p style="font-weight: 800; font-size: 1.4rem; color: #171717;">A criatividade não resolve uma emergência. O preparo, sim.</p>
+        </div>
+    </section>
+
+    <section class="video-section">
+        <div class="container">
+            <h2 style="color: #fff; margin-bottom: 40px; font-size: 2rem;">Briefing. Reunião. Café. Prazo. Entrega.<br><span style="color: var(--primary-color);">E agora? Você saberia o que fazer?</span></h2>
+            <div class="video-placeholder">
+                <div class="play-button"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="solution">
+        <div class="container">
+            <h2>Muito além do "curso obrigatório"</h2>
+            <p style="text-align: center; margin-bottom: 50px; font-size: 1.2rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Esqueça as palestras chatas. A EPS leva um treinamento 100% prático, dinâmico e direto ao ponto para dentro do seu escritório.
+            </p>
+
+            <div class="grid">
+                <div class="card">
+                    <h3>Identificação Rápida</h3>
+                    <p>Como reconhecer emergências reais nos primeiros segundos antes que se agravem.</p>
+                </div>
+                <div class="card">
+                    <h3>RCP e DEA</h3>
+                    <p>Realize a Reanimação Cardiopulmonar e utilize o Desfibrilador com total confiança.</p>
+                </div>
+                <div class="card">
+                    <h3>Manobra de Heimlich</h3>
+                    <p>Treinamento prático de desengasgo para adultos focado no ambiente corporativo.</p>
+                </div>
+                <div class="card">
+                    <h3>Primeiros Atendimentos</h3>
+                    <p>Como agir de forma correta em casos de desmaios, convulsões, cortes e quedas.</p>
+                </div>
+                <div class="card">
+                    <h3>Controle Emocional</h3>
+                    <p>Aprenda a liderar e organizar a situação caótica até que o resgate especializado chegue.</p>
+                </div>
+                <div class="card">
+                    <h3>Situações Simuladas</h3>
+                    <p>Treinamento com manequins e dinâmicas criadas para a realidade do seu escritório.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="culture">
+        <div class="container" style="padding: 40px 20px;">
+            <h2>Segurança protege. Cuidar da sua equipe também é cultura.</h2>
+            <p style="font-size: 1.3rem; max-width: 700px; margin: 0 auto;">Oferecer treinamento de primeiros socorros não é apenas sobre conformidade com a lei. É sobre mostrar à sua equipe que a vida de cada um ali dentro importa.</p>
+        </div>
+    </section>
+
+    <section id="contato" class="contact">
+        <div class="container">
+            <h2>Emergências não avisam. Nós preparamos você.</h2>
+            <p>Agende uma apresentação rápida e descubra como treinar seu time sem atrapalhar a rotina da agência.</p>
+            
+            <div class="form-container">
+                <form action="#" method="POST">
+                    <div class="form-group">
+                        <label for="nome">Seu Nome</label>
+                        <input type="text" id="nome" placeholder="Como podemos te chamar?">
+                    </div>
+                    <div class="form-group">
+                        <label for="empresa">Nome da Agência / Empresa</label>
+                        <input type="text" id="empresa" placeholder="Sua empresa">
+                    </div>
+                    <div class="form-group">
+                        <label for="whatsapp">WhatsApp / Telefone</label>
+                        <input type="text" id="whatsapp" placeholder="(00) 00000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label for="equipe">Tamanho da Equipe</label>
+                        <select id="equipe">
+                            <option value="">Selecione o número de colaboradores...</option>
+                            <option value="1-10">De 1 a 10 pessoas</option>
+                            <option value="11-30">De 11 a 30 pessoas</option>
+                            <option value="31-50">De 31 a 50 pessoas</option>
+                            <option value="50+">Mais de 50 pessoas</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="cta-button btn-full">Quero Proteger Minha Equipe</button>
+                </form>
+            </div>
+        </div>
+    </section>
 
 </body>
 </html>
